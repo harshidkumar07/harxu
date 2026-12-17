@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11110f" />
+    <meta name="description" content="HARXU — Music for every moment." />
+    <title>HARXU — Music for every moment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home">HARXU<span>.</span></a>
+
+        <nav class="side-nav" aria-label="Main navigation">
+          <p class="nav-label">DISCOVER</p>
+          <a class="nav-link active" href="#home"><span>⌂</span> Home</a>
+          <a class="nav-link" href="#discover"><span>◈</span> Discover</a>
+          <a class="nav-link" href="#songs"><span>♫</span> Songs</a>
+
+          <p class="nav-label">YOUR LIBRARY</p>
+          <a class="nav-link" href="#favorites"><span>♡</span> Favorites</a>
+          <a class="nav-link" href="#recently-played"
+            ><span>◷</span> Recently played</a
+          >
+          <a class="nav-link" href="#albums"><span>▦</span> Albums</a>
+
+          <div class="nav-label playlist-label">
+            <span>PLAYLISTS</span>
+            <button
+              id="create-playlist-nav"
+              class="icon-button"
+              aria-label="Create playlist"
+            >
+              +
+            </button>
+          </div>
+          <a class="nav-link" href="#playlists"
+            ><span>☷</span> Your playlists</a
+          >
+        </nav>
+
+        <div class="sidebar-bottom">
+          <span class="status-dot"></span>
+          <span>Your sound, your space.</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="What do you want to listen to?"
+              autocomplete="off"
+            />
+            <button id="search-button" class="search-button">Search</button>
+          </div>
+          <div class="profile">
+            <div class="profile-avatar">H</div>
+            <span>My space</span>
+          </div>
+        </header>
+
+        <section id="home" class="page active-section">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"
+                ><span class="eyebrow-line"></span> YOUR DAILY SOUNDTRACK</span
+              >
+              <h1>Find your<br />next <em>feeling.</em></h1>
+              <p>
+                Good music. Great moments. Find the sound that feels like you.
+              </p>
+              <button class="primary-button" data-search="Arijit Singh">
+                Explore music <span>↗</span>
+              </button>
+            </div>
+            <div class="hero-art">
+              <div class="hero-orbit orbit-one"></div>
+              <div class="hero-orbit orbit-two"></div>
+              <div class="hero-disc"><span>H</span></div>
+              <div class="hero-note note-one">♪</div>
+              <div class="hero-note note-two">♫</div>
+              <span class="hero-caption">PLAY IT YOUR WAY</span>
+            </div>
+            <span class="hero-index">01 / 04</span>
+          </div>
+
+          <div class="section-block">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">A GOOD PLACE TO START</span>
+                <h2>Made for your mood</h2>
+              </div>
+              <a href="#discover" class="text-link"
+                >Explore all <span>→</span></a
+              >
+            </div>
+            <div class="mood-grid">
+              <button
+                class="mood-card mood-warm"
+                data-search="Bollywood happy songs"
+              >
+                <span class="mood-symbol">☀</span
+                ><span
+                  ><strong>Good energy</strong
+                  ><small>Feel-good favourites</small></span
+                ><b>↗</b>
+              </button>
+              <button
+                class="mood-card mood-rose"
+                data-search="Hindi romantic songs"
+              >
+                <span class="mood-symbol">♡</span
+                ><span
+                  ><strong>In love</strong
+                  ><small>For the soft moments</small></span
+                ><b>↗</b>
+              </button>
+              <button
+                class="mood-card mood-blue"
+                data-search="Hindi chill songs"
+              >
+                <span class="mood-symbol">☾</span
+                ><span
+                  ><strong>Slow down</strong><small>Take it easy</small></span
+                ><b>↗</b>
+              </button>
+              <button
+                class="mood-card mood-green"
+                data-search="Bollywood workout songs"
+              >
+                <span class="mood-symbol">ϟ</span
+                ><span
+                  ><strong>Full power</strong><small>Turn it up</small></span
+                ><b>↗</b>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">ON REPEAT</span>
+                <h2>Popular right now</h2>
+              </div>
+              <a href="#songs" class="text-link">Browse songs <span>→</span></a>
+            </div>
+            <div id="home-tracks" class="track-grid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">RECENTLY IN YOUR WORLD</span>
+                <h2>Pick up where you left off</h2>
+              </div>
+              <a href="#recently-played" class="text-link"
+                >View history <span>→</span></a
+              >
+            </div>
+            <div id="home-recent" class="compact-list"></div>
+          </div>
+        </section>
+
+        <section id="discover" class="page">
+          <div class="page-heading">
+            <span class="section-kicker">EXPLORE YOUR SOUND</span>
+            <h1>Discover<span>.</span></h1>
+            <p>Whatever the moment calls for, find it here.</p>
+          </div>
+          <div class="discover-grid">
+            <button
+              class="discover-card discover-large discover-sunset"
+              data-search="Bollywood party hits"
+            >
+              <span>01 / ENERGY</span><strong>Make it<br />louder.</strong
+              ><b>Explore mix ↗</b>
+            </button>
+            <button
+              class="discover-card discover-large discover-love"
+              data-search="Hindi romantic songs"
+            >
+              <span>02 / FEELINGS</span
+              ><strong>All heart.<br />No words.</strong><b>Explore mix ↗</b>
+            </button>
+            <button
+              class="discover-card discover-small discover-night"
+              data-search="Hindi late night songs"
+            >
+              <span>03 / AFTER HOURS</span><strong>After dark</strong><b>↗</b>
+            </button>
+            <button
+              class="discover-card discover-small discover-classics"
+              data-search="Hindi evergreen classics"
+            >
+              <span>04 / TIMELESS</span><strong>Old souls</strong><b>↗</b>
+            </button>
+          </div>
+          <div class="section-block">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">FIND SOMETHING NEW</span>
+                <h2>Explore tracks</h2>
+              </div>
+            </div>
+            <div id="discover-tracks" class="track-grid"></div>
+          </div>
+        </section>
+
+        <section id="songs" class="page">
+          <div class="page-heading">
+            <span class="section-kicker">THE COLLECTION</span>
+            <h1>All songs<span>.</span></h1>
+            <p>Search for a track and make it yours.</p>
+          </div>
+          <div id="songs-list" class="track-table"></div>
+        </section>
+
+        <section id="search-results" class="page">
+          <div class="page-heading">
+            <span class="section-kicker">YOUR SEARCH</span>
+            <h1>Results<span>.</span></h1>
+            <p id="search-caption">Find your next favourite track.</p>
+          </div>
+          <div id="search-status" class="status-message" hidden></div>
+          <div id="search-results-grid" class="track-grid"></div>
+        </section>
+
+        <section id="favorites" class="page">
+          <div class="page-heading">
+            <span class="section-kicker">YOUR PERSONAL COLLECTION</span>
+            <h1>Favorites<span>.</span></h1>
+            <p>The tracks you keep coming back to.</p>
+          </div>
+          <div id="favorites-list" class="track-table"></div>
+        </section>
+
+        <section id="recently-played" class="page">
+          <div class="page-heading">
+            <span class="section-kicker">BACK IN THE MOMENT</span>
+            <h1>Recently played<span>.</span></h1>
+            <p>Your listening journey, one track at a time.</p>
+          </div>
+          <div id="recently-played-list" class="track-table"></div>
+        </section>
+
+        <section id="albums" class="page">
+          <div class="page-heading">
+            <span class="section-kicker">FULL COLLECTIONS</span>
+            <h1>Albums<span>.</span></h1>
+            <p>Explore albums and their tracks.</p>
+          </div>
+          <div id="albums-grid" class="album-grid"></div>
+        </section>
+
+        <section id="album-detail" class="page">
+          <button class="back-link" id="back-to-albums">
+            ← Back to albums
+          </button>
+          <div id="album-header" class="album-header"></div>
+          <div id="album-tracks" class="track-table"></div>
+        </section>
+
+        <section id="playlists" class="page">
+          <div class="page-heading page-heading-action">
+            <div>
+              <span class="section-kicker">YOUR MUSIC, YOUR RULES</span>
+              <h1>Playlists<span>.</span></h1>
+              <p>Make a collection for every version of you.</p>
+            </div>
+            <button id="create-playlist" class="primary-button">
+              + New playlist
+            </button>
+          </div>
+          <div id="playlists-grid" class="playlist-grid"></div>
+        </section>
+
+        <section id="playlist-detail" class="page">
+          <button class="back-link" id="back-to-playlists">
+            ← Back to playlists
+          </button>
+          <div id="playlist-header" class="playlist-header"></div>
+          <div id="playlist-tracks" class="track-table"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="player-bar">
+      <div class="now-playing">
+        <img id="player-art" src="" alt="" class="player-art" />
+        <div class="now-playing-info">
+          <strong id="player-title">Choose a song</strong>
+          <span id="player-artist">Nothing playing yet</span>
+        </div>
+        <button
+          id="favorite-button"
+          class="player-favorite"
+          aria-label="Add to favorites"
+        >
+          ♡
+        </button>
+        <button
+          id="add-to-playlist"
+          class="player-favorite"
+          aria-label="Add current song to playlist"
+          title="Add to playlist"
+        >
+          +
+        </button>
+      </div>
+
+      <div class="player-main">
+        <div class="player-controls">
+          <button id="previous-button" aria-label="Previous track">|◀</button>
+          <button id="play-button" class="main-play" aria-label="Play">
+            ▶
+          </button>
+          <button id="next-button" aria-label="Next track">▶|</button>
+        </div>
+        <div class="progress-row">
+          <span id="current-time">0:00</span>
+          <input
+            id="progress-bar"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Track progress"
+          />
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-volume">
+        <span>♫</span>
+        <input
+          id="volume-control"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.7"
+          aria-label="Volume"
+        />
+      </div>
+    </footer>
+
+    <dialog id="playlist-dialog" class="playlist-dialog">
+      <form id="playlist-form">
+        <button
+          type="button"
+          class="dialog-close"
+          id="close-dialog"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <span class="section-kicker">MAKE IT YOURS</span>
+        <h2>Create a playlist</h2>
+        <p>Give your collection a name.</p>
+        <label for="playlist-name">Playlist name</label>
+        <input
+          id="playlist-name"
+          maxlength="40"
+          placeholder="e.g. Sunday mornings"
+          required
+        />
+        <div class="dialog-actions">
+          <button type="button" class="secondary-button" id="cancel-playlist">
+            Cancel
+          </button>
+          <button type="submit" class="primary-button">Create playlist</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
