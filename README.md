@@ -2,6 +2,10 @@
 
 HARXU is a browser-based music player built with HTML, CSS and JavaScript. It lets users discover songs, listen to previews, manage favorites and organize their music into playlists.
 
+## Preview
+
+![HARXU Preview](screenshots/harxu.png)
+
 ## Live Demo
 
 [Open HARXU](https://harxu.parmarharshid23.workers.dev/)
@@ -42,7 +46,10 @@ Open the project folder and run `index.html` using VS Code Live Server.
 harxu/
 ├── index.html
 ├── style.css
-└── script.js
+├── script.js
+├── README.md
+└── screenshots/
+    └── harxu.png
 ```
 
 ## Author
